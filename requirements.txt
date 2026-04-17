@@ -1,0 +1,10 @@
+paddleocr==3.4.1      # Trích xuất chữ từ ảnh (OCR)
+paddlepaddle==3.0.0   # Bản ổn định với pipeline OCR hiện tại
+pypdfium2             # Chuyển đổi file PDF thành file ảnh mà không cần Poppler
+pillow                # Thư viện xử lý và chỉnh sửa hình ảnh cơ bản
+ollama                # Chạy mô hình ngôn ngữ lớn (LLM) ngay trên máy cục bộ
+chromadb              # Cơ sở dữ liệu vector để lưu trữ và tìm kiếm dữ liệu văn bản
+sentence-transformers # Biến văn bản thành vector để so sánh ngữ nghĩa
+fastapi               # REST API framework
+uvicorn               # ASGI server để chạy FastAPI
+python-multipart      # Hỗ trợ upload file PDF qua form-data

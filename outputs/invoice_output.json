@@ -1,0 +1,10 @@
+{
+    "vendor_name": null,
+    "invoice_number": "NO.000001",
+    "invoice_date": "2030-06-02",
+    "due_date": null,
+    "currency": null,
+    "subtotal_amount": 755,
+    "tax_amount": null,
+    "total_amount": 755
+}

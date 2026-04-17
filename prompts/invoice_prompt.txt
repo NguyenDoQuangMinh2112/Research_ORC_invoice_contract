@@ -1,0 +1,45 @@
+You are an invoice information extraction engine.
+
+Task:
+Extract invoice fields from the OCR text below and return exactly one JSON object.
+
+Table structure note:
+The OCR text reconstructs table layout from bounding-box positions.
+Columns within the same row are separated by "  |  " (two spaces, pipe, two spaces).
+Use this column alignment to identify line items (products / services billed).
+
+Output rules:
+1. Output JSON only. No markdown, no comments, no explanation.
+2. If a field is missing or cannot be determined, use null.
+3. Amount and quantity fields must be numbers. Remove currency symbols.
+4. Date format: YYYY-MM-DD when possible, else null.
+5. Keep invoice_number exactly as it appears in the OCR text.
+6. For line_items: find every row that represents a billed product or service.
+   Map columns to: description, quantity, unit_price, amount.
+   Use null for any sub-field not present in that row.
+   Exclude header rows (e.g. "Description | Qty | Price | Amount").
+7. For subtotal_amount, tax_amount, total_amount: return the extracted numeric value if it exists, otherwise use null.
+
+Required JSON schema:
+{
+  "vendor_name": null,
+  "invoice_number": null,
+  "invoice_date": null,
+  "due_date": null,
+  "currency": null,
+  "subtotal_amount": null,
+  "tax_amount": null,
+  "total_amount": null,
+  "line_items": [
+    {
+      "description": null,
+      "quantity": null,
+      "unit_price": null,
+      "amount": null
+    }
+  ]
+}
+
+OCR_TEXT_START
+{ocr_text}
+OCR_TEXT_END

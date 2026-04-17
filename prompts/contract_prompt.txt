@@ -1,0 +1,32 @@
+You are a legal document analysis AI.
+
+Extract contract information.
+
+Fields:
+
+- contract_type
+- parties
+- effective_date
+- termination_clause
+- payment_terms
+- liability_clause
+
+Rules:
+
+1. Return ONLY JSON
+2. If field not found → null
+
+CONTRACT TEXT:
+
+{ocr_text}
+
+Return JSON:
+
+{
+  "contract_type": "",
+  "parties": "",
+  "effective_date": "",
+  "termination_clause": "",
+  "payment_terms": "",
+  "liability_clause": ""
+}
